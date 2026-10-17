@@ -42,7 +42,7 @@ interface MatchItem {
 
 async function processDocFile(filePath: string): Promise<boolean> {
   const content = fs.readFileSync(filePath, 'utf-8');
-
+  console.log("Processing file: " + filePath);
   // Match 1: Self-closing <AiReference ... />
   // Supports multiline attributes and quoted values that might contain '>'
   const selfClosingRegex = /<AiReference\b((?:[^"'>]|"[^"]*"|'[^']*')*?)\/>/g;
@@ -89,6 +89,7 @@ async function processDocFile(filePath: string): Promise<boolean> {
   }
 
   if (matches.length === 0) {
+    console.log("No matches found");
     return false;
   }
 
