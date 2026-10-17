@@ -1,0 +1,60 @@
+# .github/workflows/pr-include-ai-references-in-doc.yml
+name: Auto-Generate AI References
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - 'docs/**'
+      - 'wizdoc/docs/**'
+
+permissions:
+  contents: write
+
+jobs:
+  generate-ai-references:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout PR Branch
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.head_ref }}
+          fetch-depth: 0
+
+      - name: Detect Project Directory
+        id: project-dir
+        run: |
+          if [ -d "wizdoc" ] && [ -f "wizdoc/package.json" ]; then
+            echo "dir=wizdoc" >> $GITHUB_OUTPUT
+          else
+            echo "dir=." >> $GITHUB_OUTPUT
+          fi
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 'latest'
+          check-node-version: true
+          cache: 'npm'
+          cache-dependency-path: |
+            package-lock.json
+            wizdoc/package-lock.json
+
+      - name: Install Dependencies
+        working-directory: ${{ steps.project-dir.outputs.dir }}
+        run: npm ci
+
+      - name: Populate AI References
+        working-directory: ${{ steps.project-dir.outputs.dir }}
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: npm run process-references
+
+      - name: Commit changes back to PR
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: "🤖 chore: auto-populate AI references in docs"
+          commit_user_name: "github-actions[bot]"
+          commit_user_email: "github-actions[bot]@users.noreply.github.com"
+          commit_author: "github-actions[bot] <github-actions[bot]@users.noreply.github.com>"
+          file_pattern: "docs/** wizdoc/docs/**"
