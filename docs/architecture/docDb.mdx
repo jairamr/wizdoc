@@ -1,0 +1,37 @@
+# Database Sharding
+import AiReference from '@site/src/components/AiReference';
+
+We need to scale our database layer to handle 10,000 requests per second. One simple method to scale 
+horizontally is to use 
+<AiReference topic="PostgreSQL" subtopic="Horizontal Scaling" context="Scalability">
+** Connection Pooling **
+
+</AiReference>
+
+```mermaid
+classDiagram
+    class App {
+        +String dbConfig
+        +getDb() ConnectionPool
+    }
+
+    class ConnectionPool {
+        +List<Connection> availableConnections
+        +int maxConnections
+    }
+
+    class Connection {
+        +boolean isInUse
+        +void executeQuery()
+        +void release()
+    }
+
+    class DBRequest {
+        +String query
+        +boolean requiresWrite
+    }
+
+    App --> ConnectionPool : creates
+    ConnectionPool "1" --> "*" Connection : contains
+    DBRequest ..> Connection : uses
+```
