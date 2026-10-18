@@ -142,6 +142,8 @@ async function main() {
   console.log('🚀 Starting AI Reference Processor for Docusaurus docs...');
 
   const cliArgs = process.argv.slice(2);
+  console.log("Process Args: ", process.argv);
+
   let filesToProcess: string[] = [];
 
   if (cliArgs.length > 0) {
