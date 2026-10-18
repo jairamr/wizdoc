@@ -34,7 +34,6 @@ jobs:
         uses: actions/setup-node@v7
         with:
           node-version: 'latest'
-          check-node-version: true
           cache: 'npm'
           cache-dependency-path: |
             package-lock.json
@@ -51,7 +50,7 @@ jobs:
         run: npm run process-references
 
       - name: Commit changes back to PR
-        uses: stefanzweifel/git-auto-commit-action@v5
+        uses: stefanzweifel/git-auto-commit-action@v7
         with:
           commit_message: "🤖 chore: auto-populate AI references in docs"
           commit_user_name: "github-actions[bot]"

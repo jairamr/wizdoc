@@ -123,6 +123,7 @@ ${referenceText.trim()}
         updatedContent.slice(0, m.start) + replacement + updatedContent.slice(m.end);
       successCount++;
       console.log(`  ✅ Successfully populated <AiReference> for "${m.topic}".`);
+      console.log(content);
     } catch (err) {
       console.error(`  ❌ Failed to generate reference for "${m.topic}":`, err);
     }
