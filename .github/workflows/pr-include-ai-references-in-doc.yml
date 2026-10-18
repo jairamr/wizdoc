@@ -6,7 +6,6 @@ on:
     types: [opened, synchronize, reopened]
     paths:
       - 'docs/**'
-      - 'wizdoc/docs/**'
 
 permissions:
   contents: write
@@ -20,6 +19,7 @@ jobs:
         with:
           ref: ${{ github.head_ref }}
           fetch-depth: 0
+          persist-credentials: true
 
       - name: Detect Project Directory
         id: project-dir
@@ -34,7 +34,6 @@ jobs:
         uses: actions/setup-node@v7
         with:
           node-version: 'latest'
-          check-node-version: true
           cache: 'npm'
           cache-dependency-path: |
             package-lock.json
@@ -49,12 +48,15 @@ jobs:
         env:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
         run: npm run process-references
+      
+      - name: Verify Git sees the changes
+        run: git status
 
       - name: Commit changes back to PR
-        uses: stefanzweifel/git-auto-commit-action@v5
+        uses: stefanzweifel/git-auto-commit-action@v7
         with:
           commit_message: "🤖 chore: auto-populate AI references in docs"
           commit_user_name: "github-actions[bot]"
           commit_user_email: "github-actions[bot]@users.noreply.github.com"
           commit_author: "github-actions[bot] <github-actions[bot]@users.noreply.github.com>"
-          file_pattern: "docs/** wizdoc/docs/**"
+          file_pattern: "docs/**"

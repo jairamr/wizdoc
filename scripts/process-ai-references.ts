@@ -42,7 +42,7 @@ interface MatchItem {
 
 async function processDocFile(filePath: string): Promise<boolean> {
   const content = fs.readFileSync(filePath, 'utf-8');
-
+  console.log("Processing file: " + filePath);
   // Match 1: Self-closing <AiReference ... />
   // Supports multiline attributes and quoted values that might contain '>'
   const selfClosingRegex = /<AiReference\b((?:[^"'>]|"[^"]*"|'[^']*')*?)\/>/g;
@@ -89,6 +89,7 @@ async function processDocFile(filePath: string): Promise<boolean> {
   }
 
   if (matches.length === 0) {
+    console.log("No matches found");
     return false;
   }
 
@@ -122,6 +123,7 @@ ${referenceText.trim()}
         updatedContent.slice(0, m.start) + replacement + updatedContent.slice(m.end);
       successCount++;
       console.log(`  ✅ Successfully populated <AiReference> for "${m.topic}".`);
+      console.log(updatedContent);
     } catch (err) {
       console.error(`  ❌ Failed to generate reference for "${m.topic}":`, err);
     }
@@ -140,6 +142,8 @@ async function main() {
   console.log('🚀 Starting AI Reference Processor for Docusaurus docs...');
 
   const cliArgs = process.argv.slice(2);
+  console.log("Process Args: ", process.argv);
+
   let filesToProcess: string[] = [];
 
   if (cliArgs.length > 0) {
