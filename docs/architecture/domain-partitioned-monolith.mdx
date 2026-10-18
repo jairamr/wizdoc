@@ -1,4 +1,12 @@
 ### Domain Partitioned or Modular Monolith
 Until the application reaches a certain load, we will use a 
-<AiReference topic="Software Architecture" subtopic="Domain Partitioned Monolith" context="Preparing for service-oriented architecture, microservices" /> 
+<AiReference topic="Software Architecture" subtopic="Domain Partitioned Monolith" context="Preparing for service-oriented architecture, microservices">
+
+- A domain-partitioned monolith is one deployable application organized into business-domain modules.
+- Give each module clear interfaces and ownership of its rules and data.
+- Keep cross-domain calls intentional; avoid shared tables and dependency cycles.
+- This keeps deployment simple while reducing coupling between domains.
+- Extract a module only when independent scaling, releases, or team ownership justify network and operational costs.
+
+</AiReference> 
  modular monolith.
