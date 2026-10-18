@@ -6,6 +6,7 @@ on:
     types: [opened, synchronize, reopened]
     paths:
       - 'docs/**'
+      - 'wizdoc/docs/**'
 
 permissions:
   contents: write
@@ -19,6 +20,7 @@ jobs:
         with:
           ref: ${{ github.head_ref }}
           fetch-depth: 0
+          persist-credentials: true
 
       - name: Detect Project Directory
         id: project-dir
