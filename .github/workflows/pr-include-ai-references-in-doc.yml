@@ -6,7 +6,6 @@ on:
     types: [opened, synchronize, reopened]
     paths:
       - 'docs/**'
-      - 'wizdoc/docs/**'
 
 permissions:
   contents: write
