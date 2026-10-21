@@ -38,6 +38,7 @@ interface MatchItem {
   topic: string;
   subtopic: string;
   context: string;
+  content: string;
 }
 
 async function processDocFile(filePath: string): Promise<boolean> {
@@ -59,6 +60,7 @@ async function processDocFile(filePath: string): Promise<boolean> {
     const topic = extractProp(attrs, 'topic');
     const subtopic = extractProp(attrs, 'subtopic');
     const context = extractProp(attrs, 'context');
+    const content = extractProp(attrs, 'content');
     matches.push({
       start: match.index,
       end: match.index + fullTag.length,
@@ -67,6 +69,7 @@ async function processDocFile(filePath: string): Promise<boolean> {
       topic,
       subtopic,
       context,
+      content,
     });
   }
 
@@ -77,6 +80,7 @@ async function processDocFile(filePath: string): Promise<boolean> {
     const topic = extractProp(attrs, 'topic');
     const subtopic = extractProp(attrs, 'subtopic');
     const context = extractProp(attrs, 'context');
+    const content = extractProp(attrs, 'content');
     matches.push({
       start: match.index,
       end: match.index + fullTag.length,
@@ -85,6 +89,7 @@ async function processDocFile(filePath: string): Promise<boolean> {
       topic,
       subtopic,
       context,
+      content,
     });
   }
 
@@ -113,10 +118,8 @@ async function processDocFile(filePath: string): Promise<boolean> {
 
       // Construct replacement with newlines around content for MDX/Markdown parsing
       const cleanAttrs = m.attrs.trimEnd();
+      m.content = referenceText.trim();
       const replacement = `<AiReference${cleanAttrs}>
-
-${referenceText.trim()}
-
 </AiReference>`;
 
       updatedContent =
