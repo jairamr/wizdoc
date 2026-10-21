@@ -118,7 +118,7 @@ async function processDocFile(filePath: string): Promise<boolean> {
 
       // Construct replacement with newlines around content for MDX/Markdown parsing
       const cleanAttrs = m.attrs.trimEnd();
-      m.content = referenceText.trim();
+      m.content = referenceText;
       const replacement = `<AiReference${cleanAttrs}>
 </AiReference>`;
 
