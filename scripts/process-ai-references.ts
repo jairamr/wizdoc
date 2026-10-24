@@ -120,6 +120,7 @@ async function processDocFile(filePath: string): Promise<boolean> {
         context: m.context,
       });
 
+      console.log("referenceText: ", referenceText);
       // Construct replacement with newlines around content for MDX/Markdown parsing
       const cleanAttrs = m.attrs.trimEnd();
       m.content = referenceText;
