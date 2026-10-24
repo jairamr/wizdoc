@@ -106,7 +106,11 @@ async function processDocFile(filePath: string): Promise<boolean> {
 
   let updatedContent = content;
   let successCount = 0;
-
+  let api_key = process.env.OPENROUTER_API_KEY;
+  if (!api_key) {
+    console.error("OPENROUTER_API_KEY is not set in the environment variables.");
+    return false;
+  }
   for (const m of matches) {
     console.log(`  🤖 Calling ReferenceLookup for Topic: "${m.topic}", Subtopic: "${m.subtopic}", Context: "${m.context}"...`);
     try {
