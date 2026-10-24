@@ -1,0 +1,58 @@
+{
+	"C4 component diagram": {
+		"scope": "markdown, mdx, md",
+		"prefix": "c4component",
+		"body": [
+			"```mermaid",
+			"%% Write your PlantUML code here",
+			"%% https://mermaid.ai/open-source/syntax/c4.html",
+			"%% Replace with your class diagram code",
+			"\n C4Component",
+    		"\n title Component diagram for Internet Banking System - API Application",
+    		"\n Container(spa, \"Single Page Application\", \"javascript and angular\", \"Provides all the internet banking functionality to customers via their web browser.\")",
+    		"\n Container(ma, \"Mobile App\", \"Xamarin\", \"Provides a limited subset to the internet banking functionality to customers via their mobile device.\")",
+    		"\n ContainerDb(db, \"Database\", \"Relational Database Schema\", \"Stores user registration information, hashed authentication credentials, access logs, etc.\")",
+    		"\n System_Ext(mbs, \"Mainframe Banking System\", \"Stores all of the core banking information about customers, accounts, transactions, etc.\")",
+
+    		"\n Container_Boundary(api, \"API Application\") {",
+        	"\n Component(sign, \"Sign In Controller\", \"MVC Rest Controller\", \"Allows users to sign in to the internet banking system\")",
+        	"\n Component(accounts, \"Accounts Summary Controller\", \"MVC Rest Controller\", \"Provides customers with a summary of their bank accounts\")",
+        	"\n Component(security, \"Security Component\", \"Spring Bean\", \"Provides functionality related to singing in, changing passwords, etc.\")",
+        	"\n Component(mbsfacade, \"Mainframe Banking System Facade\", \"Spring Bean\", \"A facade onto the mainframe banking system.\")",
+
+        	"\n Rel(sign, security, \"Uses\")",
+        	"\n Rel(accounts, mbsfacade, \"Uses\")",
+        	"\n Rel(security, db, \"Read & write to\", \"JDBC\")",
+        	"\n Rel(mbsfacade, mbs, \"Uses\", \"XML/HTTPS\")",
+			"\n }",
+
+    		"\n Rel_Back(spa, sign, \"Uses\", \"JSON/HTTPS\")",
+    		"\n Rel(spa, accounts, \"Uses\", \"JSON/HTTPS\")",
+
+    		"\n Rel(ma, sign, \"Uses\", \"JSON/HTTPS\")",
+    		"\n Rel(ma, accounts, \"Uses\", \"JSON/HTTPS\")",
+
+    		"\n UpdateRelStyle(spa, sign, \\$offsetY\"-40\")",
+    		"\n UpdateRelStyle(spa, accounts, \\$offsetX\"40\" \\$offsetY\"40\")",
+
+    		"\n UpdateRelStyle(ma, sign, \\$offsetX\"-90\" \\$offsetY\"40\")",
+    		"\n UpdateRelStyle(ma, accounts, \\$offsetY\"-40\")",
+
+    		"\n UpdateRelStyle(sign, security, \\$offsetX\"-160\" \\$offsetY\"10\")",
+    		"\n UpdateRelStyle(accounts, mbsfacade, \\$offsetX\"140\" \\$offsetY\"10\")",
+    		"\n UpdateRelStyle(security, db, \\$offsetY=\"-40\")",
+    		"\n UpdateRelStyle(mbsfacade, mbs, \\$offsetY=\"-40\")",
+    		"\n UpdateRelStyle(spa, accounts, \\$offsetX=\"40\" \\$offsetY=\"40\")",
+
+    		"\n UpdateRelStyle(ma, sign, \\$offsetX=\"-90\" \\$offsetY=\"40\")",
+    		"\n UpdateRelStyle(ma, accounts, \\$offsetY=\"-40\")",
+
+    		"\n UpdateRelStyle(sign, security, \\$offsetX=\"-160\" \\$offsetY=\"10\")",
+    		"\n UpdateRelStyle(accounts, mbsfacade, \\$offsetX=\"140\" \\$offsetY=\"10\")",
+    		"\n UpdateRelStyle(security, db, \\$offsetY=\"-40\")",
+    		"\n UpdateRelStyle(mbsfacade, mbs, \\$offsetY=\"-40\")",
+			"```"
+		],
+		"description": "inserts the mermaid template code for a C4 component diagram."
+	}
+}

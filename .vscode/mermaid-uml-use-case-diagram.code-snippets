@@ -1,0 +1,17 @@
+{
+	"Mermaid-UML-use-case-diagram": {
+		"scope": "markdown, mdx, md",
+		"prefix": "usecase",
+		"body": [
+			"```mermaid",
+			"%% Write your PlantUML code here",
+			"%% https://mermaid.ai/open-source/syntax/usecase.html",
+			"Use Case Diagram\n    %% Replace with your use case diagram code",
+			"\n direction LR",
+			"\n actor A1",
+			"\n usecase UC",
+			"```"
+		],
+		"description": "inserts the mermaid code template for a use case diagram."
+	}
+}

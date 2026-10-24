@@ -106,7 +106,11 @@ async function processDocFile(filePath: string): Promise<boolean> {
 
   let updatedContent = content;
   let successCount = 0;
-
+  let api_key = process.env.OPENROUTER_API_KEY;
+  if (!api_key) {
+    console.error("OPENROUTER_API_KEY is not set in the environment variables.");
+    return false;
+  }
   for (const m of matches) {
     console.log(`  🤖 Calling ReferenceLookup for Topic: "${m.topic}", Subtopic: "${m.subtopic}", Context: "${m.context}"...`);
     try {
@@ -118,7 +122,7 @@ async function processDocFile(filePath: string): Promise<boolean> {
 
       // Construct replacement with newlines around content for MDX/Markdown parsing
       const cleanAttrs = m.attrs.trimEnd();
-      m.content = referenceText.trim();
+      m.content = referenceText;
       const replacement = `<AiReference${cleanAttrs}>
 </AiReference>`;
 

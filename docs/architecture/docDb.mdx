@@ -2,15 +2,7 @@
 import AiReference from '@site/src/components/AiReference';
 
 We need to scale our database layer to handle 10,000 requests per second. One simple method to scale 
-horizontally is to use **Connection Pooling**. See 
-<AiReference topic="PostgreSQL" subtopic="Connection Pooling" context="Scalability" content="" >
-
-- Connection pooling reuses PostgreSQL connections, reducing connection setup overhead and helping applications handle bursts of traffic.
-- Use an application-level pool or a pooler such as PgBouncer; choose based on your deployment and workload.
-- Transaction pooling can support many clients with fewer database connections, but session-dependent features may not work as expected.
-- Size pools for database capacity—not simply the number of application workers. Too many active connections can increase memory use and contention.
-- Set connection limits and timeouts, then monitor pool wait times, connection usage, and query latency.
-
+horizontally is to use **Connection Pooling**. See <AiReference topic= "PostgreSQL" subtopic= "connection pooling" context= "scalability"  content= "">
 </AiReference>
 
 ```mermaid
