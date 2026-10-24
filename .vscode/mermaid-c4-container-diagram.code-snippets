@@ -1,0 +1,65 @@
+{
+	"C4 container diagram": {
+		"scope": "markdown, mdx, md",
+		"prefix": "c4container",
+		"body": [
+			"```mermaid",
+			"%% Write your C4 Container code here",
+			"%% https://mermaid.ai/open-source/syntax/c4.html",
+			"%% Replace with your C4 Container diagram code",
+			" C4Container",
+    		"\n title Container diagram for Internet Banking System",
+			"\n System_Ext(email_system, \"E-Mail System\", \"The internal Microsoft Exchange system\", \\$tags=\"v1.0\")",
+			"\n Person(customer, Customer, \"A customer of the bank, with personal bank accounts\", \\$tags=\"v1.0\")",
+
+			"\n Container_Boundary(c1, \"Internet Banking\") {",
+			"\n Container(spa, \"Single-Page App\", \"JavaScript, Angular\", \"Provides all the Internet banking functionality to customers via their web browser\")",
+			"\n Container_Ext(mobile_app, \"Mobile App\", \"C#, Xamarin\", \"Provides a limited subset of the Internet banking functionality to customers via their mobile device\")",
+			"\n Container(web_app, \"Web Application\", \"Java, Spring MVC\", \"Delivers the static content and the Internet banking SPA\")",
+			"\n ContainerDb(database, \"Database\", \"SQL Database\", \"Stores user registration information, hashed auth credentials, access logs, etc.\")",
+			"\n ContainerDb_Ext(backend_api, \"API Application\", \"Java, Docker Container\", \"Provides Internet banking functionality via API\")",
+			"\n }",
+
+			"\n System_Ext(banking_system, \"Mainframe Banking System\", \"Stores all of the core banking information about customers, accounts, transactions, etc.\")",
+			"\n Rel(customer, web_app, \"Uses\", \"HTTPS\")",
+			"\n UpdateRelStyle(customer, web_app, \\$offsetY=\"60\", \\$offsetX=\"90\")",
+			"\n Rel(customer, spa, \"Uses\", \"HTTPS\")",
+			"\n UpdateRelStyle(customer, spa, \\$offsetY=\"-40\")",
+			"\n Rel(customer, mobile_app, \"Uses\")",
+			"\n UpdateRelStyle(customer, mobile_app, \\$offsetY=\"-30\")",
+
+			"\n Rel(web_app, spa, \"Delivers\")",
+			"\n UpdateRelStyle(web_app, spa, \\$offsetX=\"130\")",
+			"\n Rel(spa, backend_api, \"Uses\", \"async, JSON/HTTPS\")",
+			"\n Rel(mobile_app, backend_api, \"Uses\", \"async, JSON/HTTPS\")",
+			"\n Rel_Back(database, backend_api, \"Reads from and writes to\", \"sync, JDBC\")",
+
+			"\n Rel(customer, web_app, \"Uses\", \"HTTPS\")",
+			"\n UpdateRelStyle(customer, web_app, \\$offsetY=\"60\", \\$offsetX=\"90\")",
+			"\n Rel(customer, spa, \"Uses\", \"HTTPS\")",
+			"\n UpdateRelStyle(customer, spa, \\$offsetY=\"-40\")",
+			"\n Rel(customer, mobile_app, \"Uses\")",
+			"\n UpdateRelStyle(customer, mobile_app, \\$offsetY=\"-30\")",
+			"\n Rel(web_app, spa, \"Delivers\")",
+			"\n UpdateRelStyle(web_app, spa, \\$offsetX=\"130\")",
+			"\n Rel(spa, backend_api, \"Uses\", \"async, JSON/HTTPS\")",
+			"\n Rel(mobile_app, backend_api, \"Uses\", \"async, JSON/HTTPS\")",
+			"\n Rel_Back(database, backend_api, \"Reads from and writes to\", \"sync, JDBC\")",
+			"\n Rel(email_system, customer, \"Sends e-mails to\")",
+			"\n UpdateRelStyle(email_system, customer, \\$offsetX=\"-45\")",
+			"\n Rel(backend_api, email_system, \"Sends e-mails using\", \"sync, SMTP\")",
+			"\n UpdateRelStyle(backend_api, email_system, \\$offset=\"-60\")",
+			"\n Rel(backend_api, banking_system, \"Uses\", \"sync/async, XML/HT Rel(email_system, customer, \"Sends e-mails to\")",
+			"\n UpdateRelStyle(email_system, customer, \\$offsetX=\"-45\")",
+			"\n Rel(backend_api, email_system, \"Sends e-mails using\", \"sync, SMTP\")",
+			"\n UpdateRelStyle(backend_api, email_system, \\$offsetY=\"-60\")",
+			"\n Rel(backend_api, banking_system, \"Uses\", \"sync/async, XML/HTTPS\")",
+			"\n UpdateRelStyle(backend_api, banking_system, \\$offsetY=\"-50\", \\$offsetX=\"-140\")",
+			"\n System_Ext(banking_system, \"Mainframe Banking System\", \"Stores all of the core banking information about customers, accounts, transactions, etc.\")",
+			"\n UpdateRelStyle(backend_api, banking_system, \\$offsetY=\"-50\", \\$offsetX=\"-140\")",
+
+			"```"
+		],
+		"description": "inserts the mermaid template code for a C4 container diagram."
+	}
+}
