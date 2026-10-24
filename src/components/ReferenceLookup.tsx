@@ -30,7 +30,7 @@ export async function fetchReferenceLookup({
         {
           role: 'system',
           content: `You are an expert in the domain of ${effectiveContext} and are providing a reference for a given topic and subtopic within that domain. 
-The reference response should be in the form of a markdown formatted reference, conversational in tone, with 50-60 words or 5-6 bullet points. Ensure any code snippets or curly braces are properly enclosed in markdown code blocks or inline backticks compatible with MDX.`,
+The reference response should be in the form of a markdown formatted, conversational in tone, with 50-60 words or 5-6 bullet points. Ensure any code snippets or curly braces are properly enclosed in markdown code blocks or inline backticks compatible with MDX.`,
         },
         {
           role: 'user',
@@ -54,6 +54,7 @@ The reference response should be in the form of a markdown formatted reference, 
       .map((part) => (typeof part === 'object' && part && 'text' in part ? (part as any).text : ''))
       .join('');
   }
+  console.log(content);
   return String(content);
 }
 
