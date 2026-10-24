@@ -122,10 +122,10 @@ async function processDocFile(filePath: string): Promise<boolean> {
 
       console.log("referenceText: ", referenceText);
       // Construct replacement with newlines around content for MDX/Markdown parsing
+      console.log("m.attrs: ", m.attrs);
       const cleanAttrs = m.attrs.trimEnd();
       m.content = referenceText;
-      const replacement = `<AiReference${cleanAttrs}>
-</AiReference>`;
+      const replacement = `<AiReference${cleanAttrs} />`;
 
       updatedContent =
         updatedContent.slice(0, m.start) + replacement + updatedContent.slice(m.end);
