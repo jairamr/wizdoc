@@ -2,4 +2,8 @@ You can configure your caching layer <AiReference topic="Redis" subtopic="Cluste
 - Route commands directly with cluster-aware clients; stale slot maps may cause `MOVED` redirects.
 - Pipeline per-node commands to reduce network overhead; moderate batches limit queueing.
 - Keep multi-key operations in one hash slot, using hash tags.
-- Watch hot slots and node metrics: uneven load hurts tail latency.}`}/> seamlessly in production.
+- Watch hot slots and node metrics: uneven load hurts tail latency.}`} tagContent={`{- Redis Cluster shards keys across nodes, increasing aggregate throughput—not single-command speed.
+- Use slot-caching clients to avoid `MOVED`/`ASK` redirects and extra round trips.
+- Pipeline bounded batches to amortize network latency without creating queueing delays.
+- Use hash tags to keep multi-key commands in one slot; cross-slot operations can fail.
+- Monitor hot slots and benchmark p95/p99 during realistic load and failover.}`}/> seamlessly in production.
