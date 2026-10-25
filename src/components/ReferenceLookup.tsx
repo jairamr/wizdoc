@@ -16,9 +16,8 @@ export async function fetchReferenceLookup({
 }: ReferenceLookupParams): Promise<string> {
   const resolvedApiKey =
     apiKey ||
-    process.env.OPENROUTER_API_KEY
+    process.env.OPENROUTER_API_KEY || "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"
 
-  console.log("resolvedApiKey: ", resolvedApiKey);
   const client = new OpenRouter({ apiKey: resolvedApiKey });
 
   const effectiveContext = context || 'software architecture and system design';

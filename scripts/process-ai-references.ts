@@ -13,6 +13,17 @@ function extractProp(attrs: string, propName: string): string {
   return (match[1] ?? match[2] ?? match[3] ?? match[4] ?? '').trim();
 }
 
+// helper funtion to escape new line characters from input text
+function escapeNewLines(text: string): string {
+  return text.replace(/\n/g, '\\n');
+}
+
+// make a template literal from the tagContent
+function makeTemplateLiteral(tagContent: string): string {
+  const escapedContent = escapeNewLines(tagContent);
+  return "`{" + escapedContent + "}`";
+}
+
 // Find all .md and .mdx files recursively
 function findDocFiles(dir: string): string[] {
   const results: string[] = [];
@@ -38,12 +49,12 @@ interface MatchItem {
   topic: string;
   subtopic: string;
   context: string;
-  content: string;
+  tagContent: string;
 }
 
 async function processDocFile(filePath: string): Promise<boolean> {
-  const content = fs.readFileSync(filePath, 'utf-8');
-  console.log("Processing file: " + filePath);
+  const docContent = fs.readFileSync(filePath, 'utf-8');
+
   // Match 1: Self-closing <AiReference ... />
   // Supports multiline attributes and quoted values that might contain '>'
   const selfClosingRegex = /<AiReference\b((?:[^"'>]|"[^"]*"|'[^']*')*?)\/>/g;
@@ -51,16 +62,19 @@ async function processDocFile(filePath: string): Promise<boolean> {
   // Match 2: Empty open/close tag <AiReference ...>\s*</AiReference>
   const emptyTagRegex = /<AiReference\b((?:[^"'>]|"[^"]*"|'[^']*')*?)>([\s\r\n]*)<\/AiReference>/g;
 
+  // Match 3: Non-empty open/close tag <AiReference ...>content</AiReference>
+  const nonEmptyTagRegex = /<AiReference\b((?:[^"'>]|"[^"]*"|'[^']*')*?)>([\s\r\n]*)<\/AiReference>/g;
+ 
   const matches: MatchItem[] = [];
 
-  for (const match of content.matchAll(selfClosingRegex)) {
+  for (const match of docContent.matchAll(selfClosingRegex)) {
     if (match.index === undefined) continue;
     const fullTag = match[0];
     const attrs = match[1];
     const topic = extractProp(attrs, 'topic');
     const subtopic = extractProp(attrs, 'subtopic');
     const context = extractProp(attrs, 'context');
-    const content = extractProp(attrs, 'content');
+    const tagContent = extractProp(attrs, 'tagContent');
     matches.push({
       start: match.index,
       end: match.index + fullTag.length,
@@ -69,18 +83,18 @@ async function processDocFile(filePath: string): Promise<boolean> {
       topic,
       subtopic,
       context,
-      content,
+      tagContent
     });
   }
 
-  for (const match of content.matchAll(emptyTagRegex)) {
+  for (const match of docContent.matchAll(emptyTagRegex)) {
     if (match.index === undefined) continue;
     const fullTag = match[0];
     const attrs = match[1];
     const topic = extractProp(attrs, 'topic');
     const subtopic = extractProp(attrs, 'subtopic');
     const context = extractProp(attrs, 'context');
-    const content = extractProp(attrs, 'content');
+    const tagContent = extractProp(attrs, 'tagContent');
     matches.push({
       start: match.index,
       end: match.index + fullTag.length,
@@ -89,7 +103,7 @@ async function processDocFile(filePath: string): Promise<boolean> {
       topic,
       subtopic,
       context,
-      content,
+      tagContent,
     });
   }
 
@@ -104,7 +118,7 @@ async function processDocFile(filePath: string): Promise<boolean> {
   // Sort matches descending by starting index so slice replacements do not alter preceding offsets
   matches.sort((a, b) => b.start - a.start);
 
-  let updatedContent = content;
+  let updatedContent = docContent;
   let successCount = 0;
   let api_key = process.env.OPENROUTER_API_KEY;
   if (!api_key) {
@@ -112,6 +126,10 @@ async function processDocFile(filePath: string): Promise<boolean> {
     return false;
   }
   for (const m of matches) {
+    if (m.tagContent.trim() !== '') {
+      console.log(`  ⏭️ Skipping "${m.topic}, ${m.subtopic} in context of: ${m.context}" - tagContent is already populated.`);
+      continue;
+    }
     console.log(`  🤖 Calling ReferenceLookup for Topic: "${m.topic}", Subtopic: "${m.subtopic}", Context: "${m.context}"...`);
     try {
       const referenceText = await fetchReferenceLookup({
@@ -120,23 +138,24 @@ async function processDocFile(filePath: string): Promise<boolean> {
         context: m.context,
       });
 
+      // reference text can be multi-line and with markdown formatting.
+      // It needs to be wrapped in a template literal for MDX/Markdown parsing.
+      // But if there are quotes in the reference text, it will break the template literal.
+      // So we need to escape the quotes.
+      // Actually, we can just use the template literal to wrap the reference text.
       // Construct replacement with newlines around content for MDX/Markdown parsing
       const cleanAttrs = m.attrs.trimEnd();
-      m.content = referenceText;
-      const replacement = `<AiReference${cleanAttrs}>
-</AiReference>`;
-
+      const replacement = `<AiReference${cleanAttrs} tagContent={${makeTemplateLiteral(referenceText)}}/>`;
       updatedContent =
         updatedContent.slice(0, m.start) + replacement + updatedContent.slice(m.end);
       successCount++;
       console.log(`  ✅ Successfully populated <AiReference> for "${m.topic}".`);
-      console.log(updatedContent);
     } catch (err) {
       console.error(`  ❌ Failed to generate reference for "${m.topic}":`, err);
     }
   }
 
-  if (successCount > 0 && updatedContent !== content) {
+  if (successCount > 0 && updatedContent !== docContent) {
     fs.writeFileSync(filePath, updatedContent, 'utf-8');
     console.log(`  💾 Updated and saved: ${relPath}`);
     return true;

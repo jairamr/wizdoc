@@ -1,3 +1,6 @@
 Until the application reaches a certain load, we will use a ***domain partitioned monolith***.
-<AiReference topic= "Software Architecture" subtopic= "Domain Partitioned Monolith" context= "Preparing for service-oriented architecture, microservices"  content= "">
-</AiReference>
+<AiReference topic= "Software Architecture" subtopic= "Domain Partitioned Monolith" context= "Preparing for service-oriented architecture, microservices" tagContent={`{- A **domain-partitioned monolith** is one deployable application organized into modules that correspond to distinct business domains.
+- Each module owns its domain logic and data, and interacts with others through explicit interfaces rather than reaching into internal implementation details.
+- This structure supports simpler deployment and operations than microservices while making responsibilities and dependencies easier to understand.
+- Treat module boundaries as service boundaries: define contracts, limit shared data, and manage dependencies deliberately.
+- When a domain needs independent scaling or release, its module can be a candidate for extraction—though that step still requires careful planning.}`} tagContent={`{- A domain-partitioned monolith deploys as one application, organized around business capabilities.\n- Give each partition clear ownership of its logic and data.\n- Connect partitions through explicit interfaces or events, not shared state.\n- Enforce boundaries with dependency rules and tests; avoid cross-partition table access.\n- This reveals service candidates while postponing distributed-systems complexity until boundaries are proven.}`}/>
