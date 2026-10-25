@@ -126,6 +126,10 @@ async function processDocFile(filePath: string): Promise<boolean> {
     return false;
   }
   for (const m of matches) {
+    if (m.tagContent.trim() !== '') {
+      console.log(`  ⏭️ Skipping "${m.topic}, ${m.subtopic} in context of: ${m.context}" - tagContent is already populated.`);
+      continue;
+    }
     console.log(`  🤖 Calling ReferenceLookup for Topic: "${m.topic}", Subtopic: "${m.subtopic}", Context: "${m.context}"...`);
     try {
       const referenceText = await fetchReferenceLookup({
