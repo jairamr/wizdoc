@@ -134,17 +134,14 @@ async function processDocFile(filePath: string): Promise<boolean> {
         context: m.context,
       });
 
-      console.log("referenceText: ", referenceText);
       // reference text can be multi-line and with markdown formatting.
       // It needs to be wrapped in a template literal for MDX/Markdown parsing.
       // But if there are quotes in the reference text, it will break the template literal.
       // So we need to escape the quotes.
       // Actually, we can just use the template literal to wrap the reference text.
-      const refTextAsTemplateLiteral = "`{" + referenceText + "}`";
       // Construct replacement with newlines around content for MDX/Markdown parsing
-      console.log("m.attrs: ", m.attrs);
       const cleanAttrs = m.attrs.trimEnd();
-      const replacement = `<AiReference${cleanAttrs} tagContent={${refTextAsTemplateLiteral}}/>`;
+      const replacement = `<AiReference${cleanAttrs} tagContent={${makeTemplateLiteral(referenceText)}}/>`;
       updatedContent =
         updatedContent.slice(0, m.start) + replacement + updatedContent.slice(m.end);
       successCount++;
