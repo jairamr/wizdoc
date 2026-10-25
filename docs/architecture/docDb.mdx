@@ -10,7 +10,11 @@ horizontally is to use **Connection Pooling**. See <AiReference topic= "PostgreS
 - Use a pooler such as PgBouncer to reuse a smaller set of database connections across many application clients.
 - Transaction pooling often improves concurrency, but avoid relying on session-level state that must persist between transactions.
 - Size pools based on database capacity and workload; more connections do not always mean better throughput.
-- Monitor wait times, active connections, and saturation, and tune pool limits as demand changes.}`}/>
+- Monitor wait times, active connections, and saturation, and tune pool limits as demand changes.}`} tagContent={`{- PostgreSQL assigns a backend process per connection, making excess clients costly.
+- PgBouncer reuses server connections, efficiently multiplexing many application clients.
+- Transaction pooling maximizes sharing, but can break assumptions about session-level state.
+- Size pools across all app replicas; reserve connections for administration and replication.
+- Monitor wait times, saturation, and query latency; bounded queues help prevent overload.}`}/>
 
 ```mermaid
 classDiagram

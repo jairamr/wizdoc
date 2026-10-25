@@ -6,4 +6,8 @@ You can configure your caching layer <AiReference topic="Redis" subtopic="Cluste
 - Use slot-caching clients to avoid `MOVED`/`ASK` redirects and extra round trips.
 - Pipeline bounded batches to amortize network latency without creating queueing delays.
 - Use hash tags to keep multi-key commands in one slot; cross-slot operations can fail.
-- Monitor hot slots and benchmark p95/p99 during realistic load and failover.}`}/> seamlessly in production.
+- Monitor hot slots and benchmark p95/p99 during realistic load and failover.}`} tagContent={`{- Redis Cluster distributes data across 16,384 hash slots, allowing throughput to scale across primaries; latency still depends on node and network health.
+- Use hash tags, such as `{user}:profile` and `{user}:settings`, to keep related keys in the same slot for multi-key operations.
+- Pipeline commands to reduce network round trips, but keep batches bounded to avoid queueing delays.
+- Monitor hot keys, uneven shard load, cross-zone traffic, and `MOVED` or `ASK` redirects during resharding.
+- Track p95/p99 latency per node, and test failover and resharding under realistic load.}`}/> seamlessly in production.
