@@ -9,11 +9,32 @@ export default function AiReference({ topic, subtopic, content, children }: { to
         📖 {topic} {subtopic ? `(${subtopic})` : ''}
       </span>
       <span className={styles.tooltipBalloon}>
-        <ReactMarkdown>{content}</ReactMarkdown>
+        <ReactMarkdown>{makeTemplateLiteralToNormalText(content)}</ReactMarkdown>
       </span>
     </span>
   );
 }
+
+function deEscapeBackslashes(text: string) {
+  return text.replace(/\\/g, '\\');
+}
+
+function removeTemplateLiteralWrapper(text: string) {
+  return text.replace(/`\{/g, '').replace(/\}`/g, '');
+}
+
+function convertBacktickToLiteral(text: string) {
+  return text.replace(/`/g, '\\`');
+}
+
+function convertQuotesToLiteral(text: string) {
+  return text.replace(/"/g, '\\"').replace(/'/g, "\\'");
+}
+
+function makeTemplateLiteralToNormalText(text: string) {
+  return removeTemplateLiteralWrapper(convertBacktickToLiteral(convertQuotesToLiteral(deEscapeBackslashes(text))));
+}
+
 // export default function AiReference({ topic, subtopic, context, children }: { topic: string, subtopic: string, context: string, children : React.ReactNode}) {
 //     const [isOpen, setIsOpen] = useState(false);
 //     return (

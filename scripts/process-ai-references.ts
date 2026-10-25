@@ -13,6 +13,17 @@ function extractProp(attrs: string, propName: string): string {
   return (match[1] ?? match[2] ?? match[3] ?? match[4] ?? '').trim();
 }
 
+// helper funtion to escape new line characters from input text
+function escapeNewLines(text: string): string {
+  return text.replace(/\n/g, '\\n');
+}
+
+// make a template literal from the tagContent
+function makeTemplateLiteral(tagContent: string): string {
+  const escapedContent = escapeNewLines(tagContent);
+  return "`{" + escapedContent + "}`";
+}
+
 // Find all .md and .mdx files recursively
 function findDocFiles(dir: string): string[] {
   const results: string[] = [];
