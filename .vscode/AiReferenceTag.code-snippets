@@ -2,7 +2,7 @@
 	"AiReference": {
 	"prefix": "airef",
 	"body": [
-		"<AiReference topic= \"\" subtopic= \"\" context= \"\"  content= \"\" />",
+		"<AiReference topic= \"\" subtopic= \"\" context= \"\" />",
 	],
 	"description": "Inserts an <Aireference...> tag as required by the React JS Component."
 	}
