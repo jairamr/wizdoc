@@ -1,10 +1,10 @@
 import React, { useState, useEffect, useRef } from 'react';
 
-export interface DiagramReaderHelperProps {
+export interface MagnifierProps {
     children: React.ReactNode;
 }
 
-export default function DiagramReaderHelper({ children }: DiagramReaderHelperProps) {
+export default function Magnifier({ children }: MagnifierProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [isAltPressed, setIsAltPressed] = useState(false);
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
