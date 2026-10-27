@@ -2,14 +2,18 @@ import React, { useState } from 'react';
 import styles from './AiReference.module.css';
 import ReactMarkdown from 'react-markdown';
 
-export default function AiReference({ topic, subtopic, content, children }: { topic: string, subtopic: string, content: string, children: React.ReactNode }) {
+export default function AiReference({ topic, subtopic, context, tagContent, children }: { topic: string, subtopic: string, context: string, tagContent: string, children: React.ReactNode }) {
+  if (tagContent == undefined) {
+    console.error("tagContent is undefined");
+    return;
+  }
   return (
     <span className={styles.tooltipContainer}>
-      <span className={styles.triggerText}>
+      <span className={styles.triggerText}> 
         📖 {topic} {subtopic ? `(${subtopic})` : ''}
       </span>
       <span className={styles.tooltipBalloon}>
-        <ReactMarkdown>{makeTemplateLiteralToNormalText(content)}</ReactMarkdown>
+        <ReactMarkdown>{makeTemplateLiteralToNormalText(tagContent)}</ReactMarkdown>
       </span>
     </span>
   );
