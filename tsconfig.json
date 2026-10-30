@@ -3,6 +3,11 @@
   "compilerOptions": {
     "baseUrl": ".",
     "strict": true,
+    "paths": {
+      "@site/*": [
+        "./*"
+      ]
+    },
     "types": [
       "@docusaurus/module-type-aliases",
       "@docusaurus/theme-classic",
@@ -20,5 +25,6 @@
     "scripts/**/*.ts",
     "scripts/**/*.tsx",
     "custom.d.ts",
+    "docusaurus.config.ts."
   ]
 }

@@ -1,10 +1,15 @@
-# Database Sharding
+# Databases - Scaling horizontally
 import AiReference from '@site/src/components/AiReference';
 import Magnifier from '@site/src/components/Magnifier';
 
-We need to scale our database layer to handle 10,000 requests per second. One simple method to scale 
+## Scaling options
+1. We need to scale our database layer to handle 10,000 requests per second. One simple method to scale 
 horizontally is to use **Connection Pooling**. See <AiReference topic= "PostgreSQL" subtopic= "connection pooling" context= "scalability" tagContent={`{- Use PgBouncer to reuse connections, reducing setup overhead and PostgreSQL backend pressure.\n- Session pooling preserves state; transaction pooling improves concurrency but limits session-dependent features.\n- Check compatibility with temporary tables, advisory locks, and prepared statements.\n- Size pools against database capacity, not application-instance count.\n- Monitor queue waits and saturation; retain headroom for workload spikes.}`}/>
 
+2. Read load far outweighs write load. This suggests **Read Replicas** for PostgreSQL. See <AiReference topic= "PostgreSQL" subtopic= "read replicas" context= "scalability" tagContent= "" tagContent={`{Read replicas in PostgreSQL are secondary servers that stream changes from a primary, helping you scale read-heavy workloads horizontally.\n\n- Primary handles writes; replicas serve read queries.\n- Replication is often asynchronous, so expect eventual consistency.\n- Route reads through app logic or a proxy.\n- Monitor replication lag closely.\n- Promote a replica for failover or dedicated reporting.\n- Watch for connection and capacity limits as replicas grow.}`} tagContent={`{PostgreSQL read replicas are standby servers that stream changes from a primary and serve read-only queries to scale reads.\n\n- They offload reporting and analytics from the primary.\n- Replication is often asynchronous, so replicas may lag.\n- Use them for read scaling, not write scaling.\n- Monitor lag and route only tolerant queries.\n- Failover depends on your HA tooling.}`}/>
+
+3. Splitting data tables with a key like transaction date can limit the amount of data that is in scope for a particular query.
+This is called <AiReference domain='Software Engineering' topic='RDBMS' subtopic='partitioning' context='latency and scaling'> Partitioning </AiReference>
 <Magnifier>
 
 ```mermaid

@@ -1,5 +1,18 @@
 import React, { useState, useEffect, useRef } from 'react';
+/*
+Component to magnify an image, specifically a mermaid diagram.
+It renders the diagram in the main window, and when the user presses the Alt key, 
+it shows a magnified view of the diagram in a lens.
+The user can pan the lens by moving the mouse within the diagram container.
 
+Props:
+  children: The diagram to be magnified.
+
+Usage:
+  <Magnifier>
+    <MermaidDiagram />
+  </Magnifier>
+*/
 export interface MagnifierProps {
     children: React.ReactNode;
 }

@@ -12,23 +12,25 @@
 
 .tooltipBalloon {
   visibility: hidden;
+  top: 100%;
   width: 320px;
-  background-color: var(--ifm-background-surface-color);
-  color: var(--ifm-font-color-base);
+  overflow-y: auto;
+  height: 200px;
+  scrollbar-gutter: stable both-edges;
+  background-color: lightyellow;
+  color: black;
   text-align: left;
   border-radius: 6px;
   padding: 12px;
   position: absolute;
   z-index: 100;
-  bottom: 140%; 
   left: 50%;
   transform: translateX(-50%);
-  opacity: 0;
   transition: opacity 0.2s ease-in-out;
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
   border: 1px solid var(--ifm-toc-border-color);
-  font-size: 0.85rem;
-  font-weight: normal;
+  font-size: 1.1rem;
+  font-weight: 400;
   /* Reset paragraph margins inside the balloon */
   line-height: 1.4;
 }
@@ -48,4 +50,9 @@
   border-width: 5px;
   border-style: solid;
   border-color: var(--ifm-background-surface-color) transparent transparent transparent;
+}
+
+.fyi {
+  font-size: 0.8rem;
+  font-style: italic;
 }
