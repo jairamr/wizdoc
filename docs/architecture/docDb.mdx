@@ -1,10 +1,15 @@
-# Database Sharding
+# Databases - Scaling horizontally
 import AiReference from '@site/src/components/AiReference';
 import Magnifier from '@site/src/components/Magnifier';
 
-We need to scale our database layer to handle 10,000 requests per second. One simple method to scale 
+## Scaling options
+1. We need to scale our database layer to handle 10,000 requests per second. One simple method to scale 
 horizontally is to use **Connection Pooling**. See <AiReference topic= "PostgreSQL" subtopic= "connection pooling" context= "scalability" tagContent={`{- Use PgBouncer to reuse connections, reducing setup overhead and PostgreSQL backend pressure.\n- Session pooling preserves state; transaction pooling improves concurrency but limits session-dependent features.\n- Check compatibility with temporary tables, advisory locks, and prepared statements.\n- Size pools against database capacity, not application-instance count.\n- Monitor queue waits and saturation; retain headroom for workload spikes.}`}/>
 
+2. Read load far outweighs write load. This suggests **Read Replicas** for PostgreSQL. See <AiReference topic= "PostgreSQL" subtopic= "read replicas" context= "scalability" tagContent= "" />
+
+3. Splitting data tables with a key like transaction date can limit the amount of data that is in scope for a particular query.
+This is called <AiReference domain='Software Engineering' topic='RDBMS' subtopic='partitioning' context='latency and scaling'> Partitioning </AiReference>
 <Magnifier>
 
 ```mermaid

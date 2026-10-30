@@ -51,3 +51,8 @@
   border-style: solid;
   border-color: var(--ifm-background-surface-color) transparent transparent transparent;
 }
+
+.fyi {
+  font-size: 0.8rem;
+  font-style: italic;
+}

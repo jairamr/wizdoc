@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { OpenRouter } from "@openrouter/sdk";
 
 export interface ReferenceLookupParams {
+  domain: string;
   topic: string;
   subtopic?: string;
   context?: string;
@@ -9,6 +10,7 @@ export interface ReferenceLookupParams {
 }
 
 export async function fetchReferenceLookup({
+  domain,
   topic,
   subtopic = '',
   context = '',
@@ -20,6 +22,7 @@ export async function fetchReferenceLookup({
 
   const client = new OpenRouter({ apiKey: resolvedApiKey });
 
+  const effectiveDomain = domain || 'information technology';
   const effectiveContext = context || 'software architecture and system design';
   const effectiveSubtopic = subtopic || 'general reference';
 
@@ -29,12 +32,12 @@ export async function fetchReferenceLookup({
       messages: [
         {
           role: 'system',
-          content: `You are an expert in the domain of ${effectiveContext} and are providing a reference for a given topic and subtopic within that domain. 
-The reference response should be in the form of a markdown formatted, conversational in tone, with 50-60 words or 5-6 bullet points. Ensure any code snippets or curly braces are properly enclosed in markdown code blocks or inline backticks compatible with MDX.`,
+          content: `You are an expert in the domain of ${effectiveDomain} and are providing a reference for a given topic and subtopic within the context: ${effectiveContext}. The first line of the reference response should briefly explain the subtopic, if provided.
+The reference response should be in the form of a markdown formatted text, conversational in tone, with 50-60 words or 5-6 bullet points. Ensure compatiblity with MDX. Avoid code snippets when possible. This is a FYI type of reference.`,
         },
         {
           role: 'user',
-          content: `topic: ${topic}, subtopic: ${effectiveSubtopic}, context: ${effectiveContext}`,
+          content: `domain: ${effectiveDomain} topic: ${topic}, subtopic: ${effectiveSubtopic}, context: ${effectiveContext}`,
         },
       ],
     },
@@ -54,15 +57,16 @@ The reference response should be in the form of a markdown formatted, conversati
       .map((part) => (typeof part === 'object' && part && 'text' in part ? (part as any).text : ''))
       .join('');
   }
-  console.log(content);
   return String(content);
 }
 
 export default function ReferenceLookup({
+  domain,
   topic,
   subtopic,
   context,
 }: {
+  domain: string;
   topic: string;
   subtopic: string;
   context: string;
@@ -75,7 +79,7 @@ export default function ReferenceLookup({
     setLoading(true);
     setError(null);
     try {
-      const content = await fetchReferenceLookup({ topic, subtopic, context });
+      const content = await fetchReferenceLookup({ domain, topic, subtopic, context });
       setResult(content);
     } catch (e) {
       if (e instanceof Error) {
