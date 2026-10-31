@@ -182,8 +182,13 @@ async function processDocFile(filePath: string): Promise<boolean> {
       // So we need to escape the quotes.
       // Actually, we can just use the template literal to wrap the reference text.
       // Construct replacement with newlines around content for MDX/Markdown parsing
-      const cleanAttrs = m.attrs.trimEnd();
-      const replacement = `<AiReference${cleanAttrs} referenceInfo={${makeTemplateLiteral(referenceText)}} tagText={${m.tagText}}/>`;
+      const cleanAttrs = m.attrs.trimEnd();      
+      let replacement = '';
+      if(m.tagText !== '') {
+        replacement = `<AiReference${cleanAttrs} referenceInfo={${makeTemplateLiteral(referenceText)}} tagText={${makeTemplateLiteral(m.tagText)}}/>`;
+      } else {
+        replacement = `<AiReference${cleanAttrs} referenceInfo={${makeTemplateLiteral(referenceText)}}/>`;     
+      }
       updatedContent =
         updatedContent.slice(0, m.start) + replacement + updatedContent.slice(m.end);
       successCount++;
