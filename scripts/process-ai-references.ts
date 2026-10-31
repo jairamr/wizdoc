@@ -3,6 +3,7 @@ import path from 'node:path';
 import { fetchReferenceLookup } from '../src/components/ReferenceLookup';
 
 // Helper to extract attribute values from tag string: e.g. topic="PostgreSQL"
+// attributes are 'domain', 'topic', 'subtopic', 'context', 'referenceInfo'
 function extractProp(attrs: string, propName: string): string {
   const regex = new RegExp(
     `${propName}\\s*=\\s*(?:"([^"]*)"|'([^']*)'|{\`([^\`]*)\`}|{["']([^"']*)["']})`,
@@ -45,11 +46,13 @@ interface MatchItem {
   start: number;
   end: number;
   fullTag: string;
+  tagText: string;
   attrs: string;
+  domain: string,
   topic: string;
   subtopic: string;
   context: string;
-  tagContent: string;
+  referenceInfo: string;
 }
 
 async function processDocFile(filePath: string): Promise<boolean> {
@@ -63,27 +66,33 @@ async function processDocFile(filePath: string): Promise<boolean> {
   const emptyTagRegex = /<AiReference\b((?:[^"'>]|"[^"]*"|'[^']*')*?)>([\s\r\n]*)<\/AiReference>/g;
 
   // Match 3: Non-empty open/close tag <AiReference ...>content</AiReference>
-  const nonEmptyTagRegex = /<AiReference\b((?:[^"'>]|"[^"]*"|'[^']*')*?)>([\s\r\n]*)<\/AiReference>/g;
+  const nonEmptyTagRegex = /<AiReference\b((?:[^"'>]|"[^"]*"|'[^']*')*?)>(.+)<\/AiReference>/g;
  
   const matches: MatchItem[] = [];
 
+  // the input documetn can contain any combination oc <AiReference ... />, <AiReference ...>...</AiReference> tags.
+  // all thee parrterns must be matched...
   for (const match of docContent.matchAll(selfClosingRegex)) {
     if (match.index === undefined) continue;
     const fullTag = match[0];
     const attrs = match[1];
+    const tagText = '';
+    const domain = extractProp(attrs, "domain");
     const topic = extractProp(attrs, 'topic');
     const subtopic = extractProp(attrs, 'subtopic');
     const context = extractProp(attrs, 'context');
-    const tagContent = extractProp(attrs, 'tagContent');
+    const referenceInfo = extractProp(attrs, 'referenceInfo');
     matches.push({
       start: match.index,
       end: match.index + fullTag.length,
       fullTag,
+      tagText,
       attrs,
+      domain,
       topic,
       subtopic,
       context,
-      tagContent
+      referenceInfo
     });
   }
 
@@ -91,19 +100,47 @@ async function processDocFile(filePath: string): Promise<boolean> {
     if (match.index === undefined) continue;
     const fullTag = match[0];
     const attrs = match[1];
+    const tagText = '';
+    const domain = extractProp(attrs, 'domain');
     const topic = extractProp(attrs, 'topic');
     const subtopic = extractProp(attrs, 'subtopic');
     const context = extractProp(attrs, 'context');
-    const tagContent = extractProp(attrs, 'tagContent');
+    const referenceInfo = extractProp(attrs, 'referenceInfo');
     matches.push({
       start: match.index,
       end: match.index + fullTag.length,
       fullTag,
+      tagText,     
       attrs,
+      domain,
       topic,
       subtopic,
       context,
-      tagContent,
+      referenceInfo,
+    });
+  }
+
+  for(const match of docContent.matchAll(nonEmptyTagRegex)) {
+    if (match.index === undefined) continue;
+    const fullTag = match[0];
+    const attrs = match[1];
+    const tagText = match[2];
+    const domain = extractProp(attrs, 'domain');
+    const topic = extractProp(attrs, 'topic');
+    const subtopic = extractProp(attrs, 'subtopic');
+    const context = extractProp(attrs, 'context');
+    const referenceInfo = extractProp(attrs, 'referenceInfo');
+    matches.push({
+      start: match.index,
+      end: match.index + fullTag.length,
+      fullTag,
+      tagText,
+      attrs,
+      domain,
+      topic,
+      subtopic,
+      context,
+      referenceInfo,
     });
   }
 
@@ -126,13 +163,14 @@ async function processDocFile(filePath: string): Promise<boolean> {
     return false;
   }
   for (const m of matches) {
-    if (m.tagContent.trim() !== '') {
-      console.log(`  ⏭️ Skipping "${m.topic}, ${m.subtopic} in context of: ${m.context}" - tagContent is already populated.`);
+    if (m.referenceInfo.trim() !== '') {
+      console.log(`  ⏭️ Skipping "${m.topic}, ${m.subtopic} in context of: ${m.referenceInfo} is already populated.`);
       continue;
     }
     console.log(`  🤖 Calling ReferenceLookup for Topic: "${m.topic}", Subtopic: "${m.subtopic}", Context: "${m.context}"...`);
     try {
       const referenceText = await fetchReferenceLookup({
+        domain: m.domain,
         topic: m.topic,
         subtopic: m.subtopic,
         context: m.context,
@@ -145,7 +183,7 @@ async function processDocFile(filePath: string): Promise<boolean> {
       // Actually, we can just use the template literal to wrap the reference text.
       // Construct replacement with newlines around content for MDX/Markdown parsing
       const cleanAttrs = m.attrs.trimEnd();
-      const replacement = `<AiReference${cleanAttrs} tagContent={${makeTemplateLiteral(referenceText)}}/>`;
+      const replacement = `<AiReference${cleanAttrs} referenceInfo={${makeTemplateLiteral(referenceText)}} tagText={${m.tagText}}/>`;
       updatedContent =
         updatedContent.slice(0, m.start) + replacement + updatedContent.slice(m.end);
       successCount++;

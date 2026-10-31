@@ -4,8 +4,8 @@ import ReactMarkdown from 'react-markdown';
 import toast, { Toaster } from 'react-hot-toast';
 import shrugIcon from "@site/static/img/icons/shrug-icon.jpg";
 
-export default function AiReference({ domain, topic, subtopic, context, tagContent, children }: { domain: string, topic: string, subtopic: string, context: string, tagContent: string, children: React.ReactNode }) {
-  if (tagContent == undefined || tagContent == '') {
+export default function AiReference({ domain, topic, subtopic, context, referenceInfo, tagText }: { domain: string, topic: string, subtopic: string, context: string, referenceInfo: string, tagText: string }) {
+  if (referenceInfo == undefined || referenceInfo == '') {
     toast.error(` tagContent is undefined for "${topic}" , "${subtopic}" `, 
       {
         icon: <img src={shrugIcon} alt="Warning" width="34" height="34" />,
@@ -28,11 +28,11 @@ export default function AiReference({ domain, topic, subtopic, context, tagConte
       <span className={styles.triggerText}> 
       {/* if input document has AiReference tag with content (children), use that text as a pointer to
       the reference information; else use topic & subtopic; if no subtopic, use only topic. */}
-      {children ? children : subtopic ? `(${topic}) ${subtopic})` : topic}
+      {tagText ? tagText : subtopic ? `(${topic}) ${subtopic})` : topic}
       </span>
       <span className={styles.tooltipBalloon}>
         <p className = {styles.fyi}>The reference text is the domain: {domain ? domain.toUpperCase() : 'information technology'.toUpperCase()} context of: {context ? context.toUpperCase() : 'general knowledge'.toUpperCase() }</p>
-        <ReactMarkdown>{makeTemplateLiteralToNormalText(tagContent)}</ReactMarkdown>
+        <ReactMarkdown>{makeTemplateLiteralToNormalText(referenceInfo)}</ReactMarkdown>
       </span>
     </span>
     </>
