@@ -17,7 +17,7 @@ export interface MagnifierProps {
     children: React.ReactNode;
 }
 
-export default function Magnifier({ children }: MagnifierProps) {
+export default function Magnifier({ children }: Readonly<MagnifierProps>) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [isAltPressed, setIsAltPressed] = useState(false);
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
@@ -88,7 +88,7 @@ export default function Magnifier({ children }: MagnifierProps) {
     const svgString = serializer.serializeToString(svgElement);
     
     // Convert it cleanly to base64 to avoid character clashing (#, %, spacing breaks)
-    const base64Svg = btoa(unescape(encodeURIComponent(svgString)));
+    const base64Svg = btoa(decodeURIComponent(encodeURIComponent(svgString)));
     return `url("data:image/svg+xml;base64,${base64Svg}")`;
   };
 

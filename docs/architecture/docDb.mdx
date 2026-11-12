@@ -1,15 +1,23 @@
 # Databases - Scaling horizontally
 import AiReference from '@site/src/components/AiReference';
 import Magnifier from '@site/src/components/Magnifier';
+import Dropdown from '@site/src/components/Dropdown';
 
 ## Scaling options
+
+
 1. We need to scale our database layer to handle 10,000 requests per second. One simple method to scale 
 horizontally is to use **Connection Pooling**. See <AiReference domain='Software Engineering' topic= "PostgreSQL" subtopic= "connection pooling" context= "scalability" referenceInfo={`{Connection pooling reuses open PostgreSQL connections across requests, cutting overhead and improving scalability under load.\n\n- Caps concurrent connections to protect database memory and process limits.\n- Avoids repeated authentication and backend startup costs.\n- Poolers such as PgBouncer centralize control between apps and database.\n- Size pools to database capacity, not application instance count.\n- Monitor waits and active connections to scale safely.}`} />
 
 2. Read load far outweighs write load. This suggests **Read Replicas** for PostgreSQL. See <AiReference domain='Software Engineering' topic= "PostgreSQL" subtopic= "read replicas" context= "scalability" referenceInfo={`{PostgreSQL read replicas are standby databases that continuously apply changes from a primary and serve read-only queries. They help scale read-heavy workloads by offloading traffic from the primary. Replication is often asynchronous, so replicas can lag slightly. Use them for reporting, analytics, and read scaling, but route consistency-sensitive reads to the primary. They can also support failover with additional tooling.}`} />
 
 3. Splitting data tables with a key like transaction date can limit the amount of data that is in scope for a particular query.
+
 This is called <AiReference domain='Software Engineering' topic='RDBMS' subtopic='partitioning' context='latency and scaling' referenceInfo={`{Partitioning splits a large RDBMS table into smaller pieces—by range, list, or hash—so queries and maintenance work on less data at once.\n\n- Pruning skips irrelevant partitions, cutting latency.\n- Smaller partitions improve cache and index efficiency.\n- Parallel scans across partitions aid scaling.\n- Maintenance runs per partition, reducing lock scope.\n- Poor keys create hotspots and overhead.}`} tagText='{ Partitioning }'/>
+
+These are a set of options:
+
+<Dropdown options={[{'label': 'Connection Pooling', 'value': 'connection-pooling'}, {'label': 'Read Replicas', 'value': 'read-replicas'}, {'label': 'Partitioning', 'value': 'partitioning'}]} />
 
 <Magnifier>
 

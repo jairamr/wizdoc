@@ -1,10 +1,10 @@
 {
   "extends": "@docusaurus/tsconfig",
   "compilerOptions": {
-    "baseUrl": ".",
     "strict": true,
     "paths": {
       "@site/*": [
+        "./node_modules/@docusaurus/tsconfig/*",
         "./*"
       ]
     },

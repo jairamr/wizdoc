@@ -27,7 +27,7 @@
   left: 50%;
   transform: translateX(-50%);
   transition: opacity 0.2s ease-in-out;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+  box-shadow: 3px 6px 10px darkgray;
   border: 1px solid var(--ifm-toc-border-color);
   font-size: 1.1rem;
   font-weight: 400;
@@ -53,6 +53,8 @@
 }
 
 .fyi {
+  flex:auto;
+  display: block;
   font-size: 0.8rem;
   font-style: italic;
 }

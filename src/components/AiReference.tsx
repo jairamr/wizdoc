@@ -4,38 +4,38 @@ import ReactMarkdown from 'react-markdown';
 import toast, { Toaster } from 'react-hot-toast';
 import shrugIcon from "@site/static/img/icons/shrug-icon.jpg";
 
-export default function AiReference({ domain, topic, subtopic, context, referenceInfo, tagText }: { domain: string, topic: string, subtopic: string, context: string, referenceInfo: string, tagText: string }) {
-  if (referenceInfo == undefined || referenceInfo == '') {
-    toast.error(` tagContent is undefined for "${topic}" , "${subtopic}" `, 
-      {
-        icon: <img src={shrugIcon} alt="Warning" width="34" height="34" />,
-        style: {
-          borderRadius: '10px',
-          background: '#333',
-          color: '#fff',
-          fontSize: '1.1rem',
-          padding: '10px 20px',
-        },
-        duration: 5000,
+export default function AiReference({ domain, topic, subtopic, context, referenceInfo, tagText }: 
+  { domain: string, topic: string, subtopic: string, context: string, 
+    referenceInfo: string, tagText: string }) 
+    {
+      if (referenceInfo == undefined || referenceInfo == '') {
+      toast.error(` tagContent is undefined for "${topic}" , "${subtopic}" `, 
+        {
+          icon: <img src={shrugIcon} alt="Warning" width="34" height="34" />,
+          style: {
+            borderRadius: '10px',
+            background: '#333',
+            color: '#fff',
+            fontSize: '1.1rem',
+            padding: '10px 20px',
+          },
+          duration: 5000,
+        }
+      );
+      return (<Toaster />); 
       }
-    );
-    return;
-  }
-  return (
-    <>
-    <Toaster />
-    <span className={styles.tooltipContainer}>
-      <span className={styles.triggerText}> 
-      {/* if input document has AiReference tag with content (children), use that text as a pointer to
-      the reference information; else use topic & subtopic; if no subtopic, use only topic. */}
-      {tagText ? tagText : subtopic ? `(${topic}) ${subtopic})` : topic}
-      </span>
-      <span className={styles.tooltipBalloon}>
-        <p className = {styles.fyi}>The reference text is the domain: {domain ? domain.toUpperCase() : 'information technology'.toUpperCase()} context of: {context ? context.toUpperCase() : 'general knowledge'.toUpperCase() }</p>
-        <ReactMarkdown>{makeTemplateLiteralToNormalText(referenceInfo)}</ReactMarkdown>
-      </span>
-    </span>
-    </>
+      return (
+        <span className={styles.tooltipContainer}>
+          <span className={styles.triggerText}> 
+          {/* if input document has AiReference tag with content (children), use that text as a pointer to
+          the reference information; else use topic & subtopic; if no subtopic, use only topic. */}
+          {tagText ? tagText : subtopic ? `(${topic}) ${subtopic})` : topic}
+          </span>
+          <span className={styles.tooltipBalloon}>
+            <span className = {styles.fyi}>The reference text is for the domain: {domain ? domain.toUpperCase() : 'information technology'.toUpperCase()} context of: {context ? context.toUpperCase() : 'general knowledge'.toUpperCase() }</span>
+            <>{makeTemplateLiteralToNormalText(referenceInfo)}</>
+          </span>
+        </span>
   );
 }
 
@@ -56,7 +56,16 @@ function convertQuotesToLiteral(text: string) {
 }
 
 function makeTemplateLiteralToNormalText(text: string) {
-  return removeTemplateLiteralWrapper(convertBacktickToLiteral(convertQuotesToLiteral(deEscapeBackslashes(text))));
+  return removeTemplateLiteralWrapper(removeEnclosingBraces(convertBacktickToLiteral(convertQuotesToLiteral(deEscapeBackslashes(text)))));
+}
+
+function removeEnclosingBraces(text: string) {
+  if(text.startsWith('{') && text.endsWith('}')) {
+    return (text.slice(1, -1));
+  } else {
+    return text;
+  }
+  //return text.replace(/^<p>/, '').replace(/<\/p>$/, '');
 }
 
 // export default function AiReference({ topic, subtopic, context, children }: { topic: string, subtopic: string, context: string, children : React.ReactNode}) {
