@@ -1,3 +1,7 @@
+/*
+Component to provide zooming and panning functionality for its children.
+It uses the react-zoom-pan-pinch library to handle zooming and panning.
+*/
 import React, { useRef, ReactNode } from "react";
 import { TransformWrapper, TransformComponent, ReactZoomPanPinchRef } from "react-zoom-pan-pinch";
 
@@ -5,24 +9,24 @@ export interface ZoomBoxProps {
     children: ReactNode;
 }
 
-export default function ZoomBox({children}: ZoomBoxProps){
+export default function ZoomBox({children}: Readonly<ZoomBoxProps>){
     const transformRef = useRef<ReactZoomPanPinchRef | null>(null);
 
     const handleZoomIn = () => {
         if(transformRef.current) {
-            transformRef.current.zoomIn(0.2);
+            transformRef.current.zoomIn(0.2).catch(() => {});
         }
     }
 
     const handleZoomOut = () => {
         if(transformRef.current) {
-            transformRef.current.zoomOut(0.2);
+            transformRef.current.zoomOut(0.2).catch(() => {});
         }
     }
 
     const handleReset = () => {
         if(transformRef.current) {
-            transformRef.current.resetTransform();
+            transformRef.current.resetTransform().catch(() => {});
         }
     }
 

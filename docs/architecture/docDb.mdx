@@ -2,6 +2,7 @@
 import AiReference from '@site/src/components/AiReference';
 import Magnifier from '@site/src/components/Magnifier';
 import Dropdown from '@site/src/components/Dropdown';
+import ZoomBox from '@site/src/components/ZoomBox';
 
 ## Scaling options
 
@@ -16,6 +17,9 @@ horizontally is to use **Connection Pooling**. See <AiReference domain='Software
 This is called <AiReference domain='Software Engineering' topic='RDBMS' subtopic='partitioning' context='latency and scaling' referenceInfo={`{Partitioning splits a large RDBMS table into smaller pieces—by range, list, or hash—so queries and maintenance work on less data at once.\n\n- Pruning skips irrelevant partitions, cutting latency.\n- Smaller partitions improve cache and index efficiency.\n- Parallel scans across partitions aid scaling.\n- Maintenance runs per partition, reducing lock scope.\n- Poor keys create hotspots and overhead.}`} tagText='{ Partitioning }'/>
 
 These are a set of options:
+
+> This text must appear in a zoom boz and can be magnified!
+
 
 <Dropdown options={[{'label': 'Connection Pooling', 'value': 'connection-pooling'}, {'label': 'Read Replicas', 'value': 'read-replicas'}, {'label': 'Partitioning', 'value': 'partitioning'}]} />
 

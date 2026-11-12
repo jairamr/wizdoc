@@ -25,7 +25,9 @@ When a reader hovers the mouse pointer over the anchor text, the reference infor
 
 ### Magnifier
 
-A ReactJS component to magnify an image, particularly a [Mermaid diagram](https://mermaid.js.org). Enclose the diagram directive in the `<Magnifier></Magnifier>` tags to load the magnifier. Press the 'Alt' key to activate the magnifier which then shows the underlying image in a lens. You can pan around the image to view magnified portions of the image, without losing the overall context.
+A ReactJS component to magnify an image, particularly a [Mermaid diagram](https://mermaid.js.org). Enclose the diagram directive in the `<Magnifier></Magnifier>` tags to load the magnifier. Press the 'Alt' key to activate the magnifier which then shows the underlying image in a lens. You can pan around the image to view magnified portions of the image, without losing the overall context. Like so, ![Magnifying](magnifier-image.cng)
+
+### Zoombox
 
 ## Site layout
 

@@ -1,6 +1,6 @@
 # Website
 
-This website is built using [Docusaurus](https://docusaurus.io/), a modern static website generator. It is intended to faciliate techincal documentation in the form of web pages. Although the sample site showcases Software Architecture documentation, it can be used for any techincal documentation. Just change the docs folder structure and you are good to go! 
+This website is built using [Docusaurus](https://docusaurus.io/), a modern static website generator. It is intended to faciliate techincal documentation in the form of web pages. Although the sample site showcases Software Architecture documentation, it can be used for any techincal documentation. Just change the docs folder structure and you are good to go!
 For more information on how to use Docusaurus, please refer to the [Docusaurus documentation](https://docusaurus.io/).
 For details of the facilitations currently available in this template site, please see [FACILITIES.md](FACILITIES.md).
 
