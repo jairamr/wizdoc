@@ -29,6 +29,8 @@ A ReactJS component to magnify an image, particularly a [Mermaid diagram](https:
 
 ### Zoombox
 
+A Zoombox facilitates magnifying an entire image. It defines an area within which you can zoom-in-zoom-out and pan an image. Insert the diagram directive within the `<ZoomBox></ZoomBox>` tags.
+
 ## Site layout
 
 The sample site layout is for Software architecture.

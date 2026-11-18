@@ -5,7 +5,7 @@ import type * as Preset from '@docusaurus/preset-classic';
 // This runs in Node.js - Don't use client-side code here (browser APIs, JSX...)
 
 const config: Config = {
-  title: 'Doc Wiz!',
+  title: 'Document Wizard!',
   tagline: 'Pixie Dust your Tech docs with AI, while creating them with Docusaurus!',
   favicon: 'img/favicon.ico',
 
@@ -51,7 +51,7 @@ const config: Config = {
           // Please change this to your repo.
           // Remove this to remove the "edit this page" links.
           editUrl:
-            'https://github.com/jairamr/docusaurus/tree/master/wizdoc/',
+            'https://github.com/jairamr/wizdoc/tree/master/',
         },
         blog: {
           showReadingTime: true,
@@ -62,7 +62,7 @@ const config: Config = {
           // Please change this to your repo.
           // Remove this to remove the "edit this page" links.
           editUrl:
-            'https://github.com/jairamr/docusaurus/tree/master/wizdoc/docs/architecture',
+            'https://github.com/jairamr/wizdoc/tree/master/',
           // Useful options to enforce blogging best practices
           onInlineTags: 'warn',
           onInlineAuthors: 'warn',
@@ -90,13 +90,13 @@ const config: Config = {
       items: [
         {
           type: 'docSidebar',
-          sidebarId: 'tutorialSidebar',
+          sidebarId: 'architectureSidebar',
           position: 'left',
-          label: 'Tutorial',
+          label: 'Software Architecture',
         },
         {to: '/blog', label: 'Blog', position: 'left'},
         {
-          href: 'https://github.com/facebook/docusaurus',
+          href: 'https://github.com/jairamr/wizdoc/tree/master/',
           label: 'GitHub',
           position: 'right',
         },
@@ -145,7 +145,7 @@ const config: Config = {
           ],
         },
       ],
-      copyright: `Copyright © ${new Date().getFullYear()} My Project, Inc. Built with Docusaurus.`,
+      copyright: `Copyright © ${new Date().getFullYear()} Document Wizard, Irradiance Inc. Built with Docusaurus.`,
     },
     prism: {
       theme: prismThemes.github,
