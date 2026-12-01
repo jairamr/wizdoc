@@ -1,0 +1,45 @@
+import Magnifier from "@site/src/components/Magnifier";
+
+<Magnifier>
+```mermaid
+%% Write your C4 code here
+%% https://mermaid.ai/open-source/syntax/c4.html
+%% Replace with your C4 Diagram code
+
+ C4Context
+
+ title System Context Diagram
+
+ Person(user1, "", "")
+
+ Person(user2, "", "")
+
+ System_Boundary(system_boundary_1, "System") {
+
+ System(c4_shop, "C4_Shop", "")
+
+ }
+
+ Rel(user2, c4_shop, "", "http")
+
+ Rel(user1, c4_shop, "", "http")
+
+ Boundary(system_boundary_2, "External Systems") {
+
+ System(payment_gateway, "Payment Gateway", "")
+
+ System(shipping_service, "Shipping Service", "")
+
+ System(crm_system, "CRM System", "")
+
+ }
+
+ Rel(c4_shop, payment_gateway, "", "https")
+
+ Rel(c4_shop, shipping_service, "", "https")
+
+ Rel(c4_shop, crm_system, "", "https")
+
+ Rel_Back(user1, c4_shop, "", "https")
+```
+</Magnifier>

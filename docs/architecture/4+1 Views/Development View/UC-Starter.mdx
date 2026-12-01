@@ -1,0 +1,117 @@
+---
+Title: UC-STARTER
+hide_title: true
+---
+import styles from '../../../../src/stylesheets/use-case-doc-styles.module.css';
+
+<p className={styles.heading}>Use Case: UC-NAME-IT-01</p>
+
+<details className={styles.collapsibleBox}>
+    <summary>OVERVIEW</summary>
+        <div className={styles.content}>
+        Provide a brief overview of this use case. (Typically, 2-3 sentences.)
+        </div>
+    <summary>Description</summary>
+        <div className={styles.content}>
+        Describe this use case, in terms of what business / technical functionality it helps in achieving. Two paragraphs should suffice, in most cases.
+        </div>
+    <summary>Level</summary>
+        <div className={styles.content}>
+        Indicate whether the use case is a 'Summary' or 'Detailed' level use case.
+        </div>
+</details>
+<details className={styles.collapsibleBox}>
+    <summary>Actors</summary>
+        <div>
+            <summary>Primary Actor</summary>
+                <div className={styles.content}>
+                Indicate the actors (external to the system you are building) who can trigger the use case. If it is a non-executing use case, say 'None'.
+                </div>
+            <summary>Supporting Actors</summary>
+                <div className={styles.content}>
+                Indicate any supporting actors who may be affected by the use case.
+                </div>
+        </div>
+</details>    
+<details className={styles.collapsibleBox}>
+    <summary>Stakeholders and Interests</summary>
+        <div className={styles.content}>
+        1. In case this use case handles a specific stakeholder concern/need, indicate the stakeholder and the concern/need. Otherwise delete this section.
+        </div>
+</details>
+<details className={styles.collapsibleBox}>
+    <summary>OPERATIONAL CONDITIONS</summary>
+    
+    <summary>Pre-Conditions</summary>
+        <div className={styles.content}>
+        List all conditions/states that must be available for the use case to be triggered. Like :
+        1. User must be authenticated and assigned a role…
+        </div>
+    <summary>Post Conditions</summary>
+        <div className={styles.content}>
+        Indicate the state of the system/component after the use case has completed.
+        </div>
+    <summary>Success end condition</summary>
+        <div className={styles.content}>
+        The state of the system when the use case succeeds.
+        </div>
+    <summary>Failure end condition</summary>
+        <div className={styles.content}>
+        The state of the system when the use case fails.
+        </div>
+    <summary>Minimal Guarantee</summary>
+        <div className={styles.content}>
+        The minimum things that can be guaranteed after the use case starts.
+        </div>
+    <summary>Trigger</summary>
+        <div className={styles.content}>
+        Indicate the names of trigger actions.
+        </div>
+</details>
+<details className={styles.collapsibleBox}>
+    <summary>Main Success Scenario</summary>
+        <div className={styles.content}>
+        Describe the use case in detail here.
+        </div>
+</details>
+<details className={styles.collapsibleBox}>
+    <summary>SPECIAL CONSIDERATIONS</summary>
+    <summary>Extensions / Alternate flows</summary>
+        <div className={styles.content}>
+        Indicate any alternative way to meet the needs of the use case. For example, any manual actions.
+        </div>
+    <summary>Variations</summary>
+        <div className={styles.content}>
+        Indicate variations in behavior, if applicable. (By tenants, by country etc.)
+        </div>
+    </details>
+<details className={styles.collapsibleBox}>
+    <summary>NON-FUNCTIONAL REQUIREMENTS</summary>
+    <summary>Frequency</summary>
+        <div className={styles.content}>
+        Indicate how often the use case will run.
+        </div>
+    <summary>Assumptions</summary>
+        <div className={styles.content}>
+        Indicate any assumptions being made.
+        </div>
+    <summary>Special Requirements</summary>
+        <div className={styles.content}>
+        Indicate the need for special requirements. (Testing environment, training data, utility licenses… )
+        </div>
+    <summary>Security</summary>
+        <div className={styles.content}>
+        Indicate any specific security considerations that must be available to execute the use case. (Cryptography certificates, identify devices….)
+        </div>
+</details>
+<details className={styles.collapsibleBox}>
+    <summary>SUNDRIES</summary>
+    <summary>Issues</summary>
+        <div className={styles.content}>
+        Indicate any known issues.
+        </div>
+    <summary>To do</summary>
+        <div className={styles.content}>
+        Reviews, approvals, dependent use cases etc.
+        </div>
+</details>

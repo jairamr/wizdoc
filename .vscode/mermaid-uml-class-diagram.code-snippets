@@ -1,0 +1,13 @@
+{
+	"Mermaid-UML-class-diagram": {
+		"scope": "markdown, mdx",
+		"prefix": "classdiagram",
+		"body": [
+			"```mermaid",
+			"%% Write your PlantUML code here",
+			"classDiagram\n    %% Replace with your class diagram code",
+			"```"
+		],
+		"description": "inserts the mermaid template code for a class diagram."
+	}
+}

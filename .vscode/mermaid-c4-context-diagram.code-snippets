@@ -1,0 +1,32 @@
+{
+	"C4 context diagram":{
+		"scope": "markdown, mdx, md",
+		"prefix": "c4context",
+		"body": [
+			"```mermaid",
+			"%% Write your C4 code here",
+			"%% https://mermaid.ai/open-source/syntax/c4.html",
+			"%% Replace with your C4 Diagram code",
+			"\n C4Context",
+			"\n title System Context Diagram",
+			"\n Person(user1, \"\", \"\")",
+			"\n Person(user2, \"\", \"\")",
+			"\n System_Boundary(system_boundary_1, \"System\") {",
+			"\n System(c4_shop, \"C4_Shop\", \"\")",
+			"\n }",
+			"\n Rel(user2, c4_shop, \"\", \"http\")",
+			"\n Rel(user1, c4_shop, \"\", \"http\")",
+			"\n Boundary(system_boundary_2, \"External Systems\") {",
+			"\n System(payment_gateway, \"Payment Gateway\", \"\")",
+			"\n System(shipping_service, \"Shipping Service\", \"\")",
+			"\n System(crm_system, \"CRM System\", \"\")",
+			"\n }",
+			"\n Rel(c4_shop, payment_gateway, \"\", \"https\")",
+			"\n Rel(c4_shop, shipping_service, \"\", \"https\")",
+			"\n Rel(c4_shop, crm_system, \"\", \"https\")",
+			"\n Rel_Back(user1, c4_shop, \"\", \"https\")",
+			"```"
+		],
+		"description": "inserts the mermaid template code for a C4 context diagram."
+	}
+}
